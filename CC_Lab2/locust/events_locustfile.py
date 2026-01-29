@@ -1,0 +1,16 @@
+from locust import HttpUser, task, between
+
+class EventsUser(HttpUser):
+    wait_time = between(1, 2)
+
+    def on_start(self):
+        # simulate logged-in user
+        self.user = "locust_user"
+
+    @task
+    def view_events(self):
+        self.client.get(
+            "/events",
+            params={"user": self.user},
+            name="/events"
+        )
